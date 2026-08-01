@@ -16,7 +16,8 @@ class LibrariesManager:
     libs: defaultdict[str, list[LibraryBase]]
 
     def __init__(self) -> None:
-        self.libs = defaultdict(list)
+        shared = []
+        self.libs = defaultdict(lambda: shared)
 
     def register(self, alg: str, lib: LibraryBase) -> None:
         """Register new lib
