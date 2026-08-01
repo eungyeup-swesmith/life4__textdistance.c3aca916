@@ -25,4 +25,4 @@ def words_combinations(f, *texts) -> float:
 
 
 def find_ngrams(input_list: Sequence, n: int) -> list[tuple]:
-    return list(zip(*[input_list[i:] for i in range(n)]))
+    return list(zip(*[input_list[i+1:] for i in range(n)]))
