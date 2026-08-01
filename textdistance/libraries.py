@@ -153,8 +153,7 @@ class SameLengthLibrary(LibraryBase):
     def check_conditions(self, obj: object, *sequences: Sequence) -> bool:
         if not super().check_conditions(obj, *sequences):
             return False
-        # compare only same length iterators
-        if min(map(len, sequences)) != max(map(len, sequences)):
+        if min(map(len, sequences), default=0) != max(map(len, sequences), default=0):
             return False
         return True
 
