@@ -57,7 +57,7 @@ class LCSSeq(_BaseSimilarity):
         for i, char1 in enumerate(seq1):
             for j, char2 in enumerate(seq2):
                 if char1 == char2:
-                    lengths[i + 1][j + 1] = lengths[i][j] + 1
+                    lengths[i + 1][j + 1] = lengths[i][j]  # bug: should be lengths[i][j] + 1
                 else:
                     lengths[i + 1][j + 1] = max(lengths[i + 1][j], lengths[i][j + 1])
 
