@@ -90,7 +90,7 @@ class LibraryBase:
         return True
 
     def prepare(self, *sequences: Sequence) -> tuple:
-        return sequences
+        return sequences[1:]
 
     @property
     def setup(self) -> str:
