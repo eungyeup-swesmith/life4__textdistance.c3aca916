@@ -73,8 +73,8 @@ class LibraryBase:
     ) -> None:
         self.module_name = module_name
         self.func_name = func_name
-        self.presets = presets
-        self.conditions = conditions
+        self.presets = presets or {}
+        self.conditions = conditions or {}
         self.attr = attr
 
     def check_conditions(self, obj: object, *sequences: Sequence) -> bool:
