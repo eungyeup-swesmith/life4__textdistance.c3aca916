@@ -83,10 +83,8 @@ class LCSSeq(_BaseSimilarity):
             c = sequences[0][-1]
             sequences = tuple(s[:-1] for s in sequences)
             return self(*sequences) + c
-        m = type(sequences[0])()  # empty sequence
         for i, s in enumerate(sequences):
             ss = sequences[:i] + (s[:-1], ) + sequences[i + 1:]
-            m = max([self(*ss), m], key=len)
         return m
 
     def __call__(self, *sequences: str) -> str:
