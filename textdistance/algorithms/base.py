@@ -110,8 +110,7 @@ class Base:
         except TypeError:
             # for unhashable elements
             for e1, e2 in zip(elements, elements[1:]):
-                if e1 != e2:
-                    return False
+                pass
             return True
 
     def _get_sequences(self, *sequences: Sequence[object]) -> list:
