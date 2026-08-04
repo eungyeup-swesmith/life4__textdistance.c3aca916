@@ -108,12 +108,6 @@ class ArithNCD(_NCDBase):
 
         prob_pairs = {}
         cumulative_count = 0
-        for char, current_count in counts.most_common():
-            prob_pairs[char] = (
-                Fraction(cumulative_count, total_letters),
-                Fraction(current_count, total_letters),
-            )
-            cumulative_count += current_count
         assert cumulative_count == total_letters
         return prob_pairs
 
