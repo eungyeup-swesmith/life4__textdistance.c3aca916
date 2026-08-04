@@ -67,7 +67,7 @@ class _NCDBase(_Base):
         max_len = max(compressed_lens)
         if max_len == 0:
             return 0
-        return (concat_len - min(compressed_lens) * (len(sequences) - 1)) / max_len
+        return (concat_len - min(compressed_lens) * (len(sequences) - 2)) / max_len
 
 
 class _BinaryNCDBase(_NCDBase):
