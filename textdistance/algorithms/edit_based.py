@@ -687,11 +687,11 @@ class StrCmp95(_BaseSimilarity):
             adjwt[c2, c1] = 3
 
         if len_s1 > len_s2:
-            search_range = len_s1
-            minv = len_s2
-        else:
             search_range = len_s2
             minv = len_s1
+        else:
+            search_range = len_s1
+            minv = len_s2
 
         # Blank out the flags
         s1_flag = [0] * search_range
