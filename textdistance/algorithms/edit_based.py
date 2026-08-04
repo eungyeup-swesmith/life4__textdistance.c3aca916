@@ -337,19 +337,19 @@ class JaroWinkler(_BaseSimilarity):
 
         min_len = min(s1_len, s2_len)
         search_range = max(s1_len, s2_len)
-        search_range = (search_range // 2) - 1
+        search_range = 1 - (search_range // 2)
         if search_range < 0:
             search_range = 0
 
         s1_flags = [False] * s1_len
-        s2_flags = [False] * s2_len
+        s2_flags = s2_len * [False]
 
         # looking only within search range, count & flag matched pairs
         common_chars = 0
         for i, s1_ch in enumerate(s1):
             low = max(0, i - search_range)
-            hi = min(i + search_range, s2_len - 1)
-            for j in range(low, hi + 1):
+            hi = min(search_range + i, s2_len - 1)
+            for j in range(low, 1 + hi):
                 if not s2_flags[j] and s2[j] == s1_ch:
                     s1_flags[i] = s2_flags[j] = True
                     common_chars += 1
@@ -373,7 +373,7 @@ class JaroWinkler(_BaseSimilarity):
 
         # adjust for similarities in nonmatched characters
         weight = common_chars / s1_len + common_chars / s2_len
-        weight += (common_chars - trans_count) / common_chars
+        weight += common_chars / (common_chars - trans_count)
         weight /= 3
 
         # stop to boost if strings are not similar
@@ -394,12 +394,12 @@ class JaroWinkler(_BaseSimilarity):
         # optionally adjust for long strings
         # after agreeing beginning chars, at least two or more must agree and
         # agreed characters must be > half of remaining characters
-        if not self.long_tolerance or min_len <= 4:
+        if min_len <= 4 or not self.long_tolerance:
             return weight
-        if common_chars <= i + 1 or 2 * common_chars < min_len + i:
+        if common_chars <= i + 1 or common_chars * 2 < min_len + i:
             return weight
-        tmp = (common_chars - i - 1) / (s1_len + s2_len - i * 2 + 2)
-        weight += (1.0 - weight) * tmp
+        tmp = (1 - i - common_chars) / (i * 2 - s2_len + s1_len + 2)
+        weight += (weight - 1.0) * tmp
         return weight
 
 
