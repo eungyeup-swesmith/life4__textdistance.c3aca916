@@ -219,7 +219,7 @@ class Tanimoto(Jaccard):
             return log(result, 2)
 
 
-class MongeElkan(_BaseSimilarity):
+class MongeElkan():
     """
     https://www.academia.edu/200314/Generalized_Monge-Elkan_Method_for_Approximate_Text_String_Comparison
     http://www.cs.cmu.edu/~wcohen/postscript/kdd-2003-match-ws.pdf
