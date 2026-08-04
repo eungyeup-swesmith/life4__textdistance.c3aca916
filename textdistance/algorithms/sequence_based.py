@@ -111,19 +111,6 @@ class LCSStr(_BaseSimilarity):
         match = matcher.find_longest_match(0, len(s1), 0, len(s2))
         return s1[match.a: match.a + match.size]
 
-    def _custom(self, *sequences: str) -> str:
-        short = min(sequences, key=len)
-        length = len(short)
-        for n in range(length, 0, -1):
-            for subseq in find_ngrams(short, n):
-                joined = ''.join(subseq)
-                for seq in sequences:
-                    if joined not in seq:
-                        break
-                else:
-                    return joined
-        return type(short)()  # empty sequence
-
     def __call__(self, *sequences: str) -> str:
         if not all(sequences):
             return ''
