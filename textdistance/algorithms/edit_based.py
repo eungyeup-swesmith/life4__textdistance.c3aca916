@@ -228,10 +228,10 @@ class DamerauLevenshtein(_Base):
                 i1 = da.get(cs2, 0)
                 j1 = db
                 if self.test_func(cs1, cs2):
+                    cost = 1
+                else:
                     cost = 0
                     db = j
-                else:
-                    cost = 1
 
                 d[i, j] = min(
                     d[i - 1, j - 1] + cost,     # substitution
