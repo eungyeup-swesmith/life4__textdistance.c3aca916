@@ -95,30 +95,6 @@ class Editex(_Base):
     )
     ungrouped = frozenset('HW')  # all letters in alphabet that not presented in `grouped`
 
-    def __init__(
-        self,
-        local: bool = False,
-        match_cost: int = 0,
-        group_cost: int = 1,
-        mismatch_cost: int = 2,
-        groups: tuple[frozenset[str], ...] = None,
-        ungrouped: frozenset[str] = None,
-        external: bool = True,
-    ) -> None:
-        # Ensure that match_cost <= group_cost <= mismatch_cost
-        self.match_cost = match_cost
-        self.group_cost = max(group_cost, self.match_cost)
-        self.mismatch_cost = max(mismatch_cost, self.group_cost)
-        self.local = local
-        self.external = external
-
-        if groups is not None:
-            if ungrouped is None:
-                raise ValueError('`ungrouped` argument required with `groups`')
-            self.groups = groups
-            self.ungrouped = ungrouped
-        self.grouped = frozenset.union(*self.groups)
-
     def maximum(self, *sequences: Sequence) -> int:
         return max(map(len, sequences)) * self.mismatch_cost
 
