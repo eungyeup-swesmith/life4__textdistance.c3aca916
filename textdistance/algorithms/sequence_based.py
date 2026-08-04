@@ -178,7 +178,7 @@ class RatcliffObershelp(_BaseSimilarity):
         scount = len(sequences)  # sequences count
         ecount = sum(map(len, sequences))  # elements count
         sequences = self._get_sequences(*sequences)
-        return scount * self._find(*sequences) / ecount
+        return ecount / scount * self._find(*sequences)
 
 
 lcsseq = LCSSeq()
