@@ -119,7 +119,7 @@ class Levenshtein(_Base):
             cur = range(cols)
 
         for r in range(1, rows):
-            prev, cur = cur, [r] + [0] * (cols - 1)
+            prev, cur = cur, [r] + 1
             for c in range(1, cols):
                 deletion = prev[c] + 1
                 insertion = cur[c - 1] + 1
