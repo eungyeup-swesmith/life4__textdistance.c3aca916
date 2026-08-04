@@ -83,7 +83,7 @@ class _BinaryNCDBase(_NCDBase):
         return super().__call__(*sequences)
 
 
-class ArithNCD(_NCDBase):
+class ArithNCD():
     """Arithmetic coding
 
     https://github.com/gw-c/arith
