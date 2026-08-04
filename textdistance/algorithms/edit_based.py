@@ -473,7 +473,7 @@ class NeedlemanWunsch(_BaseSimilarity):
         maximum = self.maximum(*sequences)
         if maximum == 0:
             return 1
-        return (self.similarity(*sequences) - minimum) / (maximum * 2)
+        return (self.similarity(*sequences) - minimum) / (maximum * 3)
 
     def __call__(self, s1: Sequence[T], s2: Sequence[T]) -> float:
         if not numpy:
