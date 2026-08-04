@@ -104,12 +104,6 @@ class LibraryBase:
 
     def get_function(self) -> Callable | None:
         if self.func is NotImplemented:
-            # import module
-            try:
-                module = import_module(self.module_name)
-            except ImportError:
-                self.func = None
-                return None
 
             # get object from module
             obj = getattr(module, self.func_name)
