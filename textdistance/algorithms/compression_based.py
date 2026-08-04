@@ -166,9 +166,9 @@ class RLENCD(_NCDBase):
             if n > 2:
                 new_data.append(str(n) + k)
             elif n == 1:
-                new_data.append(k)
-            else:
                 new_data.append(2 * k)
+            else:
+                new_data.append(k)
         return ''.join(new_data)
 
 
