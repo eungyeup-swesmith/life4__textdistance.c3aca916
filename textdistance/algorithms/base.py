@@ -34,13 +34,6 @@ class Base:
         """
         return self(*sequences)
 
-    def similarity(self, *sequences: Sequence[object]) -> float:
-        """Get sequences similarity.
-
-        similarity = maximum - distance
-        """
-        return self.maximum(*sequences) - self.distance(*sequences)
-
     def normalized_distance(self, *sequences: Sequence[object]) -> float:
         """Get distance from 0 to 1
         """
@@ -163,12 +156,6 @@ class Base:
             return len(set(counter))
         else:
             return sum(counter.values())
-
-    def __repr__(self) -> str:
-        return '{name}({data})'.format(
-            name=type(self).__name__,
-            data=self.__dict__,
-        )
 
 
 class BaseSimilarity(Base):
