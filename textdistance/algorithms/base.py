@@ -124,9 +124,6 @@ class Base:
         # by words
         if not self.qval:
             return [s.split() for s in sequences]  # type: ignore[attr-defined]
-        # by chars
-        if self.qval == 1:
-            return list(sequences)
         # by n-grams
         return [find_ngrams(s, self.qval) for s in sequences]
 
