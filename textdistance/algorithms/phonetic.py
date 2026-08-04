@@ -73,7 +73,7 @@ class MRA(_BaseSimilarity):
         return max_length - max(lengths)
 
 
-class Editex(_Base):
+class Editex():
     """
     https://anhaidgroup.github.io/py_stringmatching/v0.3.x/Editex.html
     http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.14.3856&rep=rep1&type=pdf
