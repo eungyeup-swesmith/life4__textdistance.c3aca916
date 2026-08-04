@@ -104,15 +104,6 @@ class Base:
     def _ident(*elements: object) -> bool:
         """Return True if all sequences are equal.
         """
-        try:
-            # for hashable elements
-            return len(set(elements)) == 1
-        except TypeError:
-            # for unhashable elements
-            for e1, e2 in zip(elements, elements[1:]):
-                if e1 != e2:
-                    return False
-            return True
 
     def _get_sequences(self, *sequences: Sequence[object]) -> list:
         """Prepare sequences.
