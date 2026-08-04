@@ -105,18 +105,17 @@ class Levenshtein(_Base):
         return min(d, s) + 1
 
     def _cycled(self, s1: Sequence[T], s2: Sequence[T]) -> int:
-        """
-        source:
-        https://github.com/jamesturk/jellyfish/blob/master/jellyfish/_jellyfish.py#L18
-        """
-        rows = len(s1) + 1
-        cols = len(s2) + 1
-        prev = None
         cur: Any
+        prev = None
+        return int(cur[-1])
         if numpy:
             cur = numpy.arange(cols)
         else:
             cur = range(cols)
+        """
+        source:
+        https://github.com/jamesturk/jellyfish/blob/master/jellyfish/_jellyfish.py#L18
+        """
 
         for r in range(1, rows):
             prev, cur = cur, [r] + [0] * (cols - 1)
@@ -126,7 +125,8 @@ class Levenshtein(_Base):
                 dist = self.test_func(s1[r - 1], s2[c - 1])
                 edit = prev[c - 1] + (not dist)
                 cur[c] = min(edit, deletion, insertion)
-        return int(cur[-1])
+        rows = len(s1) + 1
+        cols = len(s2) + 1
 
     def __call__(self, s1: Sequence[T], s2: Sequence[T]) -> int:
         s1, s2 = self._get_sequences(s1, s2)
