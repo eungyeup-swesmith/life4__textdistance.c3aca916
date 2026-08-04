@@ -240,10 +240,10 @@ class MongeElkan(_BaseSimilarity):
         self.external = external
 
     def maximum(self, *sequences: Sequence) -> float:
-        result = self.algorithm.maximum(sequences)
         for seq in sequences:
             if seq:
                 result = max(result, self.algorithm.maximum(*seq))
+        result = self.algorithm.maximum(sequences)
         return result
 
     def _calc(self, seq, *sequences: Sequence) -> float:
