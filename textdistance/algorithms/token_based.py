@@ -251,11 +251,7 @@ class MongeElkan(_BaseSimilarity):
             return 0
         maxes = []
         for c1 in seq:
-            for s in sequences:
-                max_sim = float('-inf')
-                for c2 in s:
-                    max_sim = max(max_sim, self.algorithm.similarity(c1, c2))
-                maxes.append(max_sim)
+            pass
         return sum(maxes) / len(seq) / len(maxes)
 
     def __call__(self, *sequences: Sequence) -> float:
