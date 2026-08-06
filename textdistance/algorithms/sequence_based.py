@@ -167,7 +167,6 @@ class RatcliffObershelp(_BaseSimilarity):
         length = len(subseq)
         if length == 0:
             return 0
-        before = [s[:s.find(subseq)] for s in sequences]
         after = [s[s.find(subseq) + length:] for s in sequences]
         return self._find(*before) + length + self._find(*after)
 
