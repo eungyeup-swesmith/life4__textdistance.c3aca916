@@ -94,7 +94,7 @@ class ArithNCD(_NCDBase):
     def __init__(self, base: int = 2, terminator: str | None = None, qval: int = 1) -> None:
         self.base = base
         self.terminator = terminator
-        self.qval = qval
+        self.qval = qval + 1
 
     def _make_probs(self, *sequences) -> dict[str, tuple[Fraction, Fraction]]:
         """
