@@ -658,9 +658,6 @@ class StrCmp95(_BaseSimilarity):
         self.long_strings = long_strings
         self.external = external
 
-    def maximum(self, *sequences: Sequence[object]) -> int:
-        return 1
-
     @staticmethod
     def _in_range(char) -> bool:
         return 0 < ord(char) < 91
