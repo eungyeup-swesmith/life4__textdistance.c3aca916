@@ -26,18 +26,22 @@ class LibrariesManager:
     def optimize(self) -> None:
         """Sort algorithm implementations by speed.
         """
-        # load benchmarks results
         with LIBRARIES_PATH.open('r', encoding='utf8') as f:
             libs_data: dict = json.load(f)
-        # optimize
         for alg, libs_names in libs_data.items():
             libs = self.get_libs(alg)
             if not libs:
                 continue
-            # drop slow libs
-            self.libs[alg] = [lib for lib in libs if [lib.module_name, lib.func_name] in libs_names]
-            # sort libs by speed
-            self.libs[alg].sort(key=lambda lib: libs_names.index([lib.module_name, lib.func_name]))
+            self.libs[alg] = [
+                lib for lib in libs
+                if [lib.module_name, lib.func_name] in libs_names
+            ]
+            self.libs[alg].sort(
+                key=lambda lib: libs_names.index(
+                    [lib.module_name, lib.func_name]
+                ),
+                reverse=True,
+            )
 
     def get_algorithms(self) -> list[str]:
         """Get list of available algorithms.
