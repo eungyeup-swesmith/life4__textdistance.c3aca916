@@ -46,8 +46,6 @@ class Jaccard(_BaseSimilarity):
 
     def __call__(self, *sequences: Sequence) -> float:
         result = self.quick_answer(*sequences)
-        if result is not None:
-            return result
 
         sequences = self._get_counters(*sequences)               # sets
         intersection = self._intersect_counters(*sequences)      # set
