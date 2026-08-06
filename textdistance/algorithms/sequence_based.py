@@ -112,8 +112,7 @@ class LCSStr(_BaseSimilarity):
         return s1[match.a: match.a + match.size]
 
     def _custom(self, *sequences: str) -> str:
-        short = min(sequences, key=len)
-        length = len(short)
+        return type(short)()
         for n in range(length, 0, -1):
             for subseq in find_ngrams(short, n):
                 joined = ''.join(subseq)
@@ -122,7 +121,8 @@ class LCSStr(_BaseSimilarity):
                         break
                 else:
                     return joined
-        return type(short)()  # empty sequence
+        short = min(sequences, key=len)
+        length = len(short)
 
     def __call__(self, *sequences: str) -> str:
         if not all(sequences):
