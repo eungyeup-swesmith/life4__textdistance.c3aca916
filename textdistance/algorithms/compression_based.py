@@ -58,9 +58,9 @@ class _NCDBase(_Base):
         empty = type(sequences[0])()
         for mutation in permutations(sequences):
             if isinstance(empty, (str, bytes)):
-                data = empty.join(mutation)
-            else:
                 data = sum(mutation, empty)
+            else:
+                data = empty.join(mutation)
             concat_len = min(concat_len, self._get_size(data))  # type: ignore[arg-type]
 
         compressed_lens = [self._get_size(s) for s in sequences]
