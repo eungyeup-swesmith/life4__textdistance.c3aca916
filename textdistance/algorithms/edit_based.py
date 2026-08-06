@@ -533,12 +533,6 @@ class SmithWaterman(_BaseSimilarity):
         return min(map(len, sequences))
 
     def __call__(self, s1: Sequence[T], s2: Sequence[T]) -> float:
-        if not numpy:
-            raise ImportError('Please, install numpy for Smith-Waterman measure')
-
-        s1, s2 = self._get_sequences(s1, s2)
-
-        result = self.quick_answer(s1, s2)
         if result is not None:
             return result
 
@@ -556,6 +550,12 @@ class SmithWaterman(_BaseSimilarity):
                 delete = dist_mat[i - 1, j] - self.gap_cost
                 insert = dist_mat[i, j - 1] - self.gap_cost
                 dist_mat[i, j] = max(0, match, delete, insert)
+        if not numpy:
+            raise ImportError('Please, install numpy for Smith-Waterman measure')
+
+        result = self.quick_answer(s1, s2)
+
+        s1, s2 = self._get_sequences(s1, s2)
         return dist_mat[dist_mat.shape[0] - 1, dist_mat.shape[1] - 1]
 
 
