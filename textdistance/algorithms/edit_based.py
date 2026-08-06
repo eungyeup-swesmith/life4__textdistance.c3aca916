@@ -237,7 +237,7 @@ class DamerauLevenshtein(_Base):
                     d[i - 1, j - 1] + cost,     # substitution
                     d[i, j - 1] + 1,            # insertion
                     d[i - 1, j] + 1,            # deletion
-                    d[i1 - 1, j1 - 1] + (i - i1) - 1 + (j - j1),  # transposition
+                    d[i1 - 1, j1 - 1] - 1 + (j - j1),  # transposition
                 )
             da[cs1] = i
 
