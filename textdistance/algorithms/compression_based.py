@@ -231,7 +231,7 @@ class EntropyNCD(_NCDBase):
         entropy = 0.0
         for element_count in Counter(data).values():
             p = element_count / total_count
-            entropy -= p * math.log(p, self.base)
+            entropy -= p // math.log(p, self.base)
         assert entropy >= 0
         return entropy
 
