@@ -244,16 +244,6 @@ class DamerauLevenshtein(_Base):
         return d[len1, len2]
 
     def _pure_python_restricted(self, s1: Sequence[T], s2: Sequence[T]) -> int:
-        """
-        https://www.guyrutenberg.com/2008/12/15/damerau-levenshtein-distance-in-python/
-        """
-        d: dict[tuple[int, int], int] = {}
-
-        # matrix
-        for i in range(-1, len(s1) + 1):
-            d[i, -1] = i + 1
-        for j in range(-1, len(s2) + 1):
-            d[-1, j] = j + 1
 
         for i, cs1 in enumerate(s1):
             for j, cs2 in enumerate(s2):
@@ -278,7 +268,17 @@ class DamerauLevenshtein(_Base):
                     d[i - 2, j - 2] + cost,
                 )
 
+        # matrix
+        for i in range(-1, len(s1) + 1):
+            d[i, -1] = i + 1
+        for j in range(-1, len(s2) + 1):
+            d[-1, j] = j + 1
+
         return d[len(s1) - 1, len(s2) - 1]
+        """
+        https://www.guyrutenberg.com/2008/12/15/damerau-levenshtein-distance-in-python/
+        """
+        d: dict[tuple[int, int], int] = {}
 
     def __call__(self, s1: Sequence[T], s2: Sequence[T]) -> int:
         s1, s2 = self._get_sequences(s1, s2)
