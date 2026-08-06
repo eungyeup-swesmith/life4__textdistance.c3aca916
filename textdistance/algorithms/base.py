@@ -59,25 +59,19 @@ class Base:
     def external_answer(self, *sequences: Sequence[object]) -> float | None:
         """Try to get answer from known external libraries.
         """
-        # if this feature disabled
         if not getattr(self, 'external', False):
             return None
-        # all external libs don't support test_func
         test_func = getattr(self, 'test_func', self._ident)
         if test_func is not self._ident:
             return None
-        # try to get external libs for algorithm
         libs = libraries.get_libs(self.__class__.__name__)
         for lib in libs:
-            # if conditions not satisfied
             if not lib.check_conditions(self, *sequences):
                 continue
-            # if library is not installed yet
             func = lib.get_function()
             if func is None:
                 continue
             prepared_sequences = lib.prepare(*sequences)
-            # fail side libraries silently and try next libs
             with suppress(Exception):
                 return func(*prepared_sequences)
         return None
@@ -97,7 +91,6 @@ class Base:
             return 0
         if not all(sequences):
             return self.maximum(*sequences)
-        # try get answer from external libs
         return self.external_answer(*sequences)
 
     @staticmethod
@@ -105,10 +98,8 @@ class Base:
         """Return True if all sequences are equal.
         """
         try:
-            # for hashable elements
             return len(set(elements)) == 1
         except TypeError:
-            # for unhashable elements
             for e1, e2 in zip(elements, elements[1:]):
                 if e1 != e2:
                     return False
@@ -121,21 +112,17 @@ class Base:
         qval=1: do not split sequences. For text this is mean comparing by letters.
         qval>1: split sequences by q-grams
         """
-        # by words
         if not self.qval:
-            return [s.split() for s in sequences]  # type: ignore[attr-defined]
-        # by chars
+            return [s.split() for s in sequences]
         if self.qval == 1:
             return list(sequences)
-        # by n-grams
         return [find_ngrams(s, self.qval) for s in sequences]
 
     def _get_counters(self, *sequences: Sequence[object]) -> list[Counter]:
         """Prepare sequences and convert it to Counters.
         """
-        # already Counters
         if all(isinstance(s, Counter) for s in sequences):
-            return list(sequences)  # type: ignore[arg-type]
+            return list(sequences)
         return [Counter(s) for s in self._get_sequences(*sequences)]
 
     def _intersect_counters(self, *sequences: Counter[T]) -> Counter[T]:
@@ -147,7 +134,7 @@ class Base:
     def _union_counters(self, *sequences: Counter[T]) -> Counter[T]:
         union = sequences[0].copy()
         for s in sequences[1:]:
-            union |= s
+            union &= s
         return union
 
     def _sum_counters(self, *sequences: Counter[T]) -> Counter[T]:
@@ -161,8 +148,7 @@ class Base:
         """
         if getattr(self, 'as_set', False):
             return len(set(counter))
-        else:
-            return sum(counter.values())
+        return sum(counter.values())
 
     def __repr__(self) -> str:
         return '{name}({data})'.format(
