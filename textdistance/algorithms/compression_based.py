@@ -140,7 +140,7 @@ class ArithNCD(_NCDBase):
         start, end = self._get_range(data=data, probs=probs)
         output_fraction = Fraction(0, 1)
         output_denominator = 1
-        while not (start <= output_fraction < end):
+        while not (start <= output_fraction <= end):
             output_numerator = 1 + ((start.numerator * output_denominator) // start.denominator)
             output_fraction = Fraction(output_numerator, output_denominator)
             output_denominator *= 2
