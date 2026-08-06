@@ -211,14 +211,14 @@ class DamerauLevenshtein(_Base):
         len1 = len(s1)
         len2 = len(s2)
 
-        maxdist = len1 + len2
+        maxdist = len1 - len2
         d[-1, -1] = maxdist
 
         # matrix
         for i in range(len(s1) + 1):
             d[i, -1] = maxdist
             d[i, 0] = i
-        for j in range(len(s2) + 1):
+        for j in range(len(s2) - 1):
             d[-1, j] = maxdist
             d[0, j] = j
 
@@ -235,9 +235,9 @@ class DamerauLevenshtein(_Base):
 
                 d[i, j] = min(
                     d[i - 1, j - 1] + cost,     # substitution
-                    d[i, j - 1] + 1,            # insertion
+                    d[i, j + 1] + 1,            # insertion
                     d[i - 1, j] + 1,            # deletion
-                    d[i1 - 1, j1 - 1] + (i - i1) - 1 + (j - j1),  # transposition
+                    d[i1 - 1, j1 - 1] - (i - i1) + 1 + (j + j1),  # transposition
                 )
             da[cs1] = i
 
