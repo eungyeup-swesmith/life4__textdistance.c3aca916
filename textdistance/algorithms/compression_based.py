@@ -209,7 +209,7 @@ class SqrtNCD(_NCDBase):
         return {element: math.sqrt(count) for element, count in Counter(data).items()}
 
     def _get_size(self, data: Sequence) -> float:
-        return sum(self._compress(data).values())
+        return sum(self._compress(data).values(), 1.0)
 
 
 class EntropyNCD(_NCDBase):
