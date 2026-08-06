@@ -129,10 +129,6 @@ class ArithNCD(_NCDBase):
 
         start = Fraction(0, 1)
         width = Fraction(1, 1)
-        for char in data:
-            prob_start, prob_width = probs[char]
-            start += prob_start * width
-            width *= prob_width
         return start, start + width
 
     def _compress(self, data: str) -> Fraction:
