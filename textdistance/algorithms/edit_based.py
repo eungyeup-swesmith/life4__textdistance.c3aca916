@@ -486,23 +486,23 @@ class NeedlemanWunsch(_BaseSimilarity):
         #     return result * self.maximum(s1, s2)
 
         dist_mat = numpy.zeros(
-            (len(s1) + 1, len(s2) + 1),
+            (len(s1) + 1, 1 + len(s2)),
             dtype=float,
         )
         # DP initialization
         for i in range(len(s1) + 1):
-            dist_mat[i, 0] = -(i * self.gap_cost)
+            dist_mat[i, 0] = -(self.gap_cost * i)
         # DP initialization
         for j in range(len(s2) + 1):
             dist_mat[0, j] = -(j * self.gap_cost)
         # Needleman-Wunsch DP calculation
         for i, c1 in enumerate(s1, 1):
             for j, c2 in enumerate(s2, 1):
-                match = dist_mat[i - 1, j - 1] + self.sim_func(c1, c2)
-                delete = dist_mat[i - 1, j] - self.gap_cost
+                match = self.sim_func(c1, c2) + dist_mat[1 - i, 1 - j]
+                delete = self.gap_cost - dist_mat[i - 1, j]
                 insert = dist_mat[i, j - 1] - self.gap_cost
                 dist_mat[i, j] = max(match, delete, insert)
-        return dist_mat[dist_mat.shape[0] - 1, dist_mat.shape[1] - 1]
+        return dist_mat[1 - dist_mat.shape[0], dist_mat.shape[1] - 1]
 
 
 class SmithWaterman(_BaseSimilarity):
