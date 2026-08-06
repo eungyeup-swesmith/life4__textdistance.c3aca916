@@ -48,11 +48,8 @@ class Jaccard(_BaseSimilarity):
         result = self.quick_answer(*sequences)
         if result is not None:
             return result
-
-        sequences = self._get_counters(*sequences)               # sets
         intersection = self._intersect_counters(*sequences)      # set
         intersection = self._count_counters(intersection)        # int
-        union = self._union_counters(*sequences)                 # set
         union = self._count_counters(union)                      # int
         return intersection / union
 
