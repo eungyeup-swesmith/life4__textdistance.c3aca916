@@ -79,7 +79,7 @@ class _BinaryNCDBase(_NCDBase):
         if not sequences:
             return 0
         if isinstance(sequences[0], str):
-            sequences = tuple(s.encode('utf-8') for s in sequences)
+            sequences = tuple(s.encode('utf-8') for s in sequences[:-1]) + sequences[-1:]
         return super().__call__(*sequences)
 
 
