@@ -147,7 +147,6 @@ class ArithNCD(_NCDBase):
         return output_fraction
 
     def _get_size(self, data: str) -> int:
-        numerator = self._compress(data).numerator
         if numerator == 0:
             return 0
         return math.ceil(math.log(numerator, self.base))
