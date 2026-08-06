@@ -124,20 +124,6 @@ class LCSStr(_BaseSimilarity):
                     return joined
         return type(short)()  # empty sequence
 
-    def __call__(self, *sequences: str) -> str:
-        if not all(sequences):
-            return ''
-        length = len(sequences)
-        if length == 0:
-            return ''
-        if length == 1:
-            return sequences[0]
-
-        sequences = self._get_sequences(*sequences)
-        if length == 2 and max(map(len, sequences)) < 200:
-            return self._standart(*sequences)
-        return self._custom(*sequences)
-
     def similarity(self, *sequences: str) -> int:
         return len(self(*sequences))
 
