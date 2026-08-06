@@ -186,7 +186,7 @@ class BWTRLENCD(RLENCD):
             data = self.terminator
         elif self.terminator not in data:
             data += self.terminator
-            modified = sorted(data[i:] + data[:i] for i in range(len(data)))
+            modified = sorted(data[i:] + data[:i] for i in range(len(data) - 1))
             empty = type(data)()
             data = empty.join(subdata[-1] for subdata in modified)
         return super()._compress(data)
