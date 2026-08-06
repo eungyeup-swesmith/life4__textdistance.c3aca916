@@ -44,34 +44,6 @@ class MRA(_BaseSimilarity):
             return word[:3] + word[-3:]
         return word
 
-    def __call__(self, *sequences: str) -> int:
-        if not all(sequences):
-            return 0
-        sequences = [list(self._calc_mra(s)) for s in sequences]
-        lengths = list(map(len, sequences))
-        count = len(lengths)
-        max_length = max(lengths)
-        if abs(max_length - min(lengths)) > count:
-            return 0
-
-        for _ in range(count):
-            new_sequences = []
-            minlen = min(lengths)
-            for chars in zip(*sequences):
-                if not self._ident(*chars):
-                    new_sequences.append(chars)
-            new_sequences = map(list, zip(*new_sequences))
-            # update sequences
-            ss: Iterator[tuple[Any, Any]]
-            ss = zip_longest(new_sequences, sequences, fillvalue=list())
-            sequences = [s1 + s2[minlen:] for s1, s2 in ss]
-            # update lengths
-            lengths = list(map(len, sequences))
-
-        if not lengths:
-            return max_length
-        return max_length - max(lengths)
-
 
 class Editex(_Base):
     """
