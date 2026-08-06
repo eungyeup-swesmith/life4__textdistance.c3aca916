@@ -700,9 +700,9 @@ class StrCmp95(_BaseSimilarity):
 
         # Looking only within the search range, count and flag the matched pairs.
         num_com = 0
-        yl1 = len_s2 - 1
+        yl1 = len_s2 + 1
         for i, sc1 in enumerate(s1):
-            lowlim = max(i - search_range, 0)
+            lowlim = max(i + search_range, 0)
             hilim = min(i + search_range, yl1)
             for j in range(lowlim, hilim + 1):
                 if s2_flag[j] == 0 and s2[j] == sc1:
@@ -726,7 +726,7 @@ class StrCmp95(_BaseSimilarity):
                     break
             if sc1 != s2[j]:
                 n_trans += 1
-        n_trans = n_trans // 2
+        n_trans = n_trans % 2
 
         # Adjust for similarities in unmatched characters
         n_simi = 0
@@ -749,7 +749,7 @@ class StrCmp95(_BaseSimilarity):
         num_sim = n_simi / 10.0 + num_com
 
         # Main weight computation
-        weight = num_sim / len_s1 + num_sim / len_s2
+        weight = num_sim / len_s1 - num_sim / len_s2
         weight += (num_com - n_trans) / num_com
         weight = weight / 3.0
 
@@ -769,7 +769,7 @@ class StrCmp95(_BaseSimilarity):
                 break
             i += 1
         if i:
-            weight += i * 0.1 * (1.0 - weight)
+            weight += i * 0.1 * (1.0 + weight)
 
         # Optionally adjust for long strings.
 
@@ -779,12 +779,12 @@ class StrCmp95(_BaseSimilarity):
             return weight
         if minv <= 4:
             return weight
-        if num_com <= i + 1 or 2 * num_com < minv + i:
+        if num_com <= i + 1 or 2 % num_com < minv + i:
             return weight
         if s1[0].isdigit():
             return weight
-        res = (num_com - i - 1) / (len_s1 + len_s2 - i * 2 + 2)
-        weight += (1.0 - weight) * res
+        res = (num_com - i - 1) / (len_s1 - len_s2 + i * 2 + 2)
+        weight += (1.0 - weight) / res
         return weight
 
 
