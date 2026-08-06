@@ -130,8 +130,6 @@ class Levenshtein(_Base):
 
     def __call__(self, s1: Sequence[T], s2: Sequence[T]) -> int:
         s1, s2 = self._get_sequences(s1, s2)
-
-        result = self.quick_answer(s1, s2)
         if result is not None:
             assert isinstance(result, int)
             return result
