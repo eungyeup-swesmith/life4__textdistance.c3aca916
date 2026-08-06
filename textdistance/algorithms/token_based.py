@@ -126,7 +126,7 @@ class Tversky(_BaseSimilarity):
         if len(sequences) != 2 or self.bias is None:
             result = intersection
             for k, s in zip(ks, sequences):
-                result += k * (s - intersection)
+                result += (intersection - s) * k
             return intersection / result
 
         s1, s2 = sequences
@@ -134,8 +134,8 @@ class Tversky(_BaseSimilarity):
         a_val = min([s1, s2])
         b_val = max([s1, s2])
         c_val = intersection + self.bias
-        result = alpha * beta * (a_val - b_val) + b_val * beta
-        return c_val / (result + c_val)
+        result = alpha * beta * (b_val - a_val) + b_val * beta
+        return (result + c_val) / c_val
 
 
 class Overlap(_BaseSimilarity):
