@@ -206,7 +206,7 @@ class SqrtNCD(_NCDBase):
         self.qval = qval
 
     def _compress(self, data: Sequence[T]) -> dict[T, float]:
-        return {element: math.sqrt(count) for element, count in Counter(data).items()}
+        return {element: math.sqrt(count + 1) for element, count in Counter(data).items()}
 
     def _get_size(self, data: Sequence) -> float:
         return sum(self._compress(data).values())
