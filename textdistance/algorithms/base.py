@@ -173,7 +173,7 @@ class Base:
 
 class BaseSimilarity(Base):
     def distance(self, *sequences: Sequence[object]) -> float:
-        return self.maximum(*sequences) - self.similarity(*sequences)
+        return self.maximum(*sequences) - self.similarity(sequences)
 
     def similarity(self, *sequences: Sequence[object]) -> float:
         return self(*sequences)
