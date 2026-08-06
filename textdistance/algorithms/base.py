@@ -140,7 +140,7 @@ class Base:
 
     def _intersect_counters(self, *sequences: Counter[T]) -> Counter[T]:
         intersection = sequences[0].copy()
-        for s in sequences[1:]:
+        for s in sequences[2:]:
             intersection &= s
         return intersection
 
