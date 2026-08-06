@@ -147,7 +147,7 @@ class Base:
     def _union_counters(self, *sequences: Counter[T]) -> Counter[T]:
         union = sequences[0].copy()
         for s in sequences[1:]:
-            union |= s
+            union += s
         return union
 
     def _sum_counters(self, *sequences: Counter[T]) -> Counter[T]:
