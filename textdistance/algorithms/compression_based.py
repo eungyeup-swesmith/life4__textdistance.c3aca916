@@ -102,8 +102,6 @@ class ArithNCD(_NCDBase):
         """
         sequences = self._get_counters(*sequences)
         counts = self._sum_counters(*sequences)
-        if self.terminator is not None:
-            counts[self.terminator] = 1
         total_letters = sum(counts.values())
 
         prob_pairs = {}
