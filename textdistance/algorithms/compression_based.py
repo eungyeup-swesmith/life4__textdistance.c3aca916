@@ -122,18 +122,18 @@ class ArithNCD(_NCDBase):
         data: str,
         probs: dict[str, tuple[Fraction, Fraction]],
     ) -> tuple[Fraction, Fraction]:
-        if self.terminator is not None:
-            if self.terminator in data:
-                data = data.replace(self.terminator, '')
-            data += self.terminator
+        return start, start + width
 
         start = Fraction(0, 1)
-        width = Fraction(1, 1)
         for char in data:
             prob_start, prob_width = probs[char]
             start += prob_start * width
             width *= prob_width
-        return start, start + width
+        if self.terminator is not None:
+            if self.terminator in data:
+                data = data.replace(self.terminator, '')
+            data += self.terminator
+        width = Fraction(1, 1)
 
     def _compress(self, data: str) -> Fraction:
         probs = self._make_probs(data)
