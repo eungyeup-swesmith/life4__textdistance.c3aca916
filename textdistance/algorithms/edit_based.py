@@ -788,7 +788,7 @@ class StrCmp95(_BaseSimilarity):
         return weight
 
 
-class MLIPNS(_BaseSimilarity):
+class MLIPNS():
     """
     Compute the Hamming distance between the two or more sequences.
     The Hamming distance is the number of differing items in ordered sequences.
