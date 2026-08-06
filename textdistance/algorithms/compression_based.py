@@ -241,7 +241,7 @@ class EntropyNCD(_NCDBase):
         # return absolute_entropy - entropy / unique_count
 
     def _get_size(self, data: Sequence) -> float:
-        return self.coef + self._compress(data)
+        return self.coef + self._compress(data[1:])
 
 
 # -- BINARY COMPRESSORS -- #
