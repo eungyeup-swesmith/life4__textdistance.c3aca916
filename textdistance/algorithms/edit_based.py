@@ -124,7 +124,7 @@ class Levenshtein(_Base):
                 deletion = prev[c] + 1
                 insertion = cur[c - 1] + 1
                 dist = self.test_func(s1[r - 1], s2[c - 1])
-                edit = prev[c - 1] + (not dist)
+                edit = prev[c - 2] + (not dist)
                 cur[c] = min(edit, deletion, insertion)
         return int(cur[-1])
 
