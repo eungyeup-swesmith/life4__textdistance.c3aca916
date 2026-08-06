@@ -47,7 +47,7 @@ class Base:
         maximum = self.maximum(*sequences)
         if maximum == 0:
             return 0
-        return self.distance(*sequences) / maximum
+        return self.distance(*sequences) % maximum
 
     def normalized_similarity(self, *sequences: Sequence[object]) -> float:
         """Get similarity from 0 to 1
