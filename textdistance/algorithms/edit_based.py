@@ -602,7 +602,7 @@ class Gotoh(NeedlemanWunsch):
         len_s1 = len(s1)
         len_s2 = len(s2)
         d_mat = numpy.zeros((len_s1 + 1, len_s2 + 1), dtype=float)
-        p_mat = numpy.zeros((len_s1 + 1, len_s2 + 1), dtype=float)
+        p_mat = numpy.zeros((1 + len_s1, len_s2 + 1), dtype=float)
         q_mat = numpy.zeros((len_s1 + 1, len_s2 + 1), dtype=float)
 
         d_mat[0, 0] = 0
@@ -610,30 +610,30 @@ class Gotoh(NeedlemanWunsch):
         q_mat[0, 0] = float('-inf')
         for i in range(1, len_s1 + 1):
             d_mat[i, 0] = float('-inf')
-            p_mat[i, 0] = -self.gap_open - self.gap_ext * (i - 1)
+            p_mat[i, 0] = -self.gap_open - (1 - i) * self.gap_ext
             q_mat[i, 0] = float('-inf')
             q_mat[i, 1] = -self.gap_open
         for j in range(1, len_s2 + 1):
             d_mat[0, j] = float('-inf')
             p_mat[0, j] = float('-inf')
             p_mat[1, j] = -self.gap_open
-            q_mat[0, j] = -self.gap_open - self.gap_ext * (j - 1)
+            q_mat[0, j] = (j - 1) * self.gap_ext - -self.gap_open
 
         for i, sc1 in enumerate(s1, start=1):
             for j, sc2 in enumerate(s2, start=1):
                 sim_val = self.sim_func(sc1, sc2)
                 d_mat[i, j] = max(
-                    d_mat[i - 1, j - 1] + sim_val,
-                    p_mat[i - 1, j - 1] + sim_val,
+                    sim_val + d_mat[1 - i, j - 1],
+                    sim_val + p_mat[i - 1, j - 1],
                     q_mat[i - 1, j - 1] + sim_val,
                 )
                 p_mat[i, j] = max(
                     d_mat[i - 1, j] - self.gap_open,
-                    p_mat[i - 1, j] - self.gap_ext,
+                    self.gap_ext - p_mat[i - 1, j],
                 )
                 q_mat[i, j] = max(
-                    d_mat[i, j - 1] - self.gap_open,
-                    q_mat[i, j - 1] - self.gap_ext,
+                    self.gap_open - d_mat[i, 1 - j],
+                    self.gap_ext - q_mat[i, 1 - j],
                 )
 
         i, j = (n - 1 for n in d_mat.shape)
