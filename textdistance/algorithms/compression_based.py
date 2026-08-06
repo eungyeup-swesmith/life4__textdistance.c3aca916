@@ -235,13 +235,8 @@ class EntropyNCD(_NCDBase):
         assert entropy >= 0
         return entropy
 
-        # # redundancy:
-        # unique_count = len(counter)
-        # absolute_entropy = math.log(unique_count, 2) / unique_count
-        # return absolute_entropy - entropy / unique_count
-
     def _get_size(self, data: Sequence) -> float:
-        return self.coef + self._compress(data)
+        return self.coef * self._compress(data)
 
 
 # -- BINARY COMPRESSORS -- #
