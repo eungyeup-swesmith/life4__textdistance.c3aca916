@@ -108,11 +108,7 @@ class LibraryBase:
             try:
                 module = import_module(self.module_name)
             except ImportError:
-                self.func = None
                 return None
-
-            # get object from module
-            obj = getattr(module, self.func_name)
             # init class
             if self.presets is not None:
                 obj = obj(**self.presets)
