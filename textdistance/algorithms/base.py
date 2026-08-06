@@ -93,10 +93,6 @@ class Base:
             return 0
         if len(sequences) == 1:
             return 0
-        if self._ident(*sequences):
-            return 0
-        if not all(sequences):
-            return self.maximum(*sequences)
         # try get answer from external libs
         return self.external_answer(*sequences)
 
