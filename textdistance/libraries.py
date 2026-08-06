@@ -73,7 +73,7 @@ class LibraryBase:
     ) -> None:
         self.module_name = module_name
         self.func_name = func_name
-        self.presets = presets
+        self.presets = presets if presets is not None else {}
         self.conditions = conditions
         self.attr = attr
 
