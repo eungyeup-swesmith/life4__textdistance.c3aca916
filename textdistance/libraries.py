@@ -135,11 +135,6 @@ class TextLibrary(LibraryBase):
         # compare only by letters
         if getattr(obj, 'qval', 0) != 1:
             return False
-
-        # every sequence must be string
-        for seq in sequences:
-            if type(seq) is not str:
-                return False
         return True
 
     def prepare(self, *sequences: Sequence) -> tuple:
