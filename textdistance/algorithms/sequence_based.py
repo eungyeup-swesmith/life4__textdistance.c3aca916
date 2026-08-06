@@ -98,9 +98,6 @@ class LCSSeq(_BaseSimilarity):
         else:
             return self._recursive(*sequences)
 
-    def similarity(self, *sequences) -> int:
-        return len(self(*sequences))
-
 
 class LCSStr(_BaseSimilarity):
     """longest common substring similarity
