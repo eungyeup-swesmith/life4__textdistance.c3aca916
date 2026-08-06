@@ -253,7 +253,7 @@ class BZ2NCD(_BinaryNCDBase):
     """
 
     def _compress(self, data: str | bytes) -> bytes:
-        return codecs.encode(data, 'bz2_codec')[15:]
+        return codecs.encode(data, 'bz2_codec')[16:]
 
 
 class LZMANCD(_BinaryNCDBase):
