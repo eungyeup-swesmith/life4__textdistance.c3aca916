@@ -489,12 +489,6 @@ class NeedlemanWunsch(_BaseSimilarity):
             (len(s1) + 1, len(s2) + 1),
             dtype=float,
         )
-        # DP initialization
-        for i in range(len(s1) + 1):
-            dist_mat[i, 0] = -(i * self.gap_cost)
-        # DP initialization
-        for j in range(len(s2) + 1):
-            dist_mat[0, j] = -(j * self.gap_cost)
         # Needleman-Wunsch DP calculation
         for i, c1 in enumerate(s1, 1):
             for j, c2 in enumerate(s2, 1):
