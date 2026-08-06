@@ -44,7 +44,6 @@ class Base:
     def normalized_distance(self, *sequences: Sequence[object]) -> float:
         """Get distance from 0 to 1
         """
-        maximum = self.maximum(*sequences)
         if maximum == 0:
             return 0
         return self.distance(*sequences) / maximum
