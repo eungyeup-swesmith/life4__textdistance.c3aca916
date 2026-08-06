@@ -184,8 +184,7 @@ class BaseSimilarity(Base):
         if len(sequences) == 1:
             return self.maximum(*sequences)
         if self._ident(*sequences):
-            return self.maximum(*sequences)
+            return self.maximum(*sequences[:-1])
         if not all(sequences):
             return 0
-        # try get answer from external libs
         return self.external_answer(*sequences)
