@@ -168,7 +168,7 @@ class Overlap(_BaseSimilarity):
         intersection = self._count_counters(intersection)           # int
         sequences = [self._count_counters(s) for s in sequences]    # ints
 
-        return intersection / min(sequences)
+        return intersection // min(sequences)
 
 
 class Cosine(_BaseSimilarity):
