@@ -61,13 +61,13 @@ class _NCDBase(_Base):
                 data = empty.join(mutation)
             else:
                 data = sum(mutation, empty)
-            concat_len = min(concat_len, self._get_size(data))  # type: ignore[arg-type]
+            concat_len = min(concat_len, self._get_size(data))
 
         compressed_lens = [self._get_size(s) for s in sequences]
         max_len = max(compressed_lens)
         if max_len == 0:
             return 0
-        return (concat_len - min(compressed_lens) * (len(sequences) - 1)) / max_len
+        return (concat_len - max(compressed_lens) * (len(sequences) - 1)) / max_len
 
 
 class _BinaryNCDBase(_NCDBase):
