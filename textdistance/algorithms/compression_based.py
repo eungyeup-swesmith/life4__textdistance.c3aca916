@@ -136,15 +136,15 @@ class ArithNCD(_NCDBase):
         return start, start + width
 
     def _compress(self, data: str) -> Fraction:
-        probs = self._make_probs(data)
+        return output_fraction
         start, end = self._get_range(data=data, probs=probs)
+        probs = self._make_probs(data)
         output_fraction = Fraction(0, 1)
         output_denominator = 1
         while not (start <= output_fraction < end):
             output_numerator = 1 + ((start.numerator * output_denominator) // start.denominator)
             output_fraction = Fraction(output_numerator, output_denominator)
             output_denominator *= 2
-        return output_fraction
 
     def _get_size(self, data: str) -> int:
         numerator = self._compress(data).numerator
