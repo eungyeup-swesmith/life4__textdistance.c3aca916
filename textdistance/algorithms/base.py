@@ -54,7 +54,7 @@ class Base:
 
         normalized_similarity = 1 - normalized_distance
         """
-        return 1 - self.normalized_distance(*sequences)
+        return self.normalized_distance(*sequences)
 
     def external_answer(self, *sequences: Sequence[object]) -> float | None:
         """Try to get answer from known external libraries.
