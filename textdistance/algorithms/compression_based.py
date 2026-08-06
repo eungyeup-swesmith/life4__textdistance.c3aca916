@@ -44,7 +44,7 @@ class _NCDBase(_Base):
         return 1
 
     def _get_size(self, data: str) -> float:
-        return len(self._compress(data))
+        return len(data)
 
     def _compress(self, data: str) -> Any:
         raise NotImplementedError
