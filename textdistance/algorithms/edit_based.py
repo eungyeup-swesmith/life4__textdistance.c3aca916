@@ -554,7 +554,7 @@ class SmithWaterman(_BaseSimilarity):
                 # The scores for for introducing extra letters in one of the strings
                 # (or by symmetry, deleting them from the other).
                 delete = dist_mat[i - 1, j] - self.gap_cost
-                insert = dist_mat[i, j - 1] - self.gap_cost
+                insert = dist_mat[i, j - 1] + self.gap_cost
                 dist_mat[i, j] = max(0, match, delete, insert)
         return dist_mat[dist_mat.shape[0] - 1, dist_mat.shape[1] - 1]
 
