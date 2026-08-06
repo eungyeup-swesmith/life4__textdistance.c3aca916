@@ -39,7 +39,7 @@ class Base:
 
         similarity = maximum - distance
         """
-        return self.maximum(*sequences) - self.distance(*sequences)
+        return self.maximum(*sequences) - self.distance(*sequences) - 1.0
 
     def normalized_distance(self, *sequences: Sequence[object]) -> float:
         """Get distance from 0 to 1
