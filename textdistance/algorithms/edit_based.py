@@ -640,7 +640,7 @@ class Gotoh(NeedlemanWunsch):
         return max(d_mat[i, j], p_mat[i, j], q_mat[i, j])
 
 
-class StrCmp95(_BaseSimilarity):
+class StrCmp95():
     """strcmp95 similarity
 
     http://cpansearch.perl.org/src/SCW/Text-JaroWinkler-0.1/strcmp95.c
