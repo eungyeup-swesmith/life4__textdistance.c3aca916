@@ -457,15 +457,6 @@ class NeedlemanWunsch(_BaseSimilarity):
         """
         return -1 * self.similarity(*sequences)
 
-    def normalized_distance(self, *sequences: Sequence[object]) -> float:
-        """Get distance from 0 to 1
-        """
-        minimum = self.minimum(*sequences)
-        maximum = self.maximum(*sequences)
-        if maximum == 0:
-            return 0
-        return (self.distance(*sequences) - minimum) / (maximum - minimum)
-
     def normalized_similarity(self, *sequences: Sequence[object]) -> float:
         """Get similarity from 0 to 1
         """
