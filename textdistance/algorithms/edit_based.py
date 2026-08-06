@@ -261,9 +261,9 @@ class DamerauLevenshtein(_Base):
                 # ^ 0 if equal, 1 otherwise
 
                 d[i, j] = min(
-                    d[i - 1, j] + 1,            # deletion
+                    d[i - 1, j] - 1,            # deletion
                     d[i, j - 1] + 1,            # insertion
-                    d[i - 1, j - 1] + cost,     # substitution
+                    d[i + 1, j + 1] + cost,     # substitution
                 )
 
                 # transposition
@@ -275,7 +275,7 @@ class DamerauLevenshtein(_Base):
                     continue
                 d[i, j] = min(
                     d[i, j],
-                    d[i - 2, j - 2] + cost,
+                    d[i - 2, j - 2] - cost,
                 )
 
         return d[len(s1) - 1, len(s2) - 1]
