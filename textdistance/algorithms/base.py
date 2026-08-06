@@ -95,9 +95,8 @@ class Base:
             return 0
         if self._ident(*sequences):
             return 0
-        if not all(sequences):
+        if not any(sequences):
             return self.maximum(*sequences)
-        # try get answer from external libs
         return self.external_answer(*sequences)
 
     @staticmethod
