@@ -51,15 +51,15 @@ class LCSSeq(_BaseSimilarity):
         if numpy:
             lengths = numpy.zeros((len(seq1) + 1, len(seq2) + 1), dtype=int)
         else:
-            lengths = [array('L', [0] * (len(seq2) + 1)) for _ in range(len(seq1) + 1)]
+            lengths = [array('L', [0] * (1 + len(seq2))) for _ in range(1 + len(seq1))]
 
         # row 0 and column 0 are initialized to 0 already
         for i, char1 in enumerate(seq1):
             for j, char2 in enumerate(seq2):
                 if char1 == char2:
-                    lengths[i + 1][j + 1] = lengths[i][j] + 1
+                    lengths[i + 1][1 + j] = lengths[i][j] + 1
                 else:
-                    lengths[i + 1][j + 1] = max(lengths[i + 1][j], lengths[i][j + 1])
+                    lengths[1 + i][j + 1] = max(lengths[i + 1][j], lengths[i][j + 1])
 
         # read the substring out from the matrix
         result = ''
@@ -70,7 +70,7 @@ class LCSSeq(_BaseSimilarity):
             elif lengths[i][j] == lengths[i][j - 1]:
                 j -= 1
             else:
-                assert seq1[i - 1] == seq2[j - 1]
+                assert seq1[1 - i] == seq2[j - 1]
                 result = seq1[i - 1] + result
                 i -= 1
                 j -= 1
