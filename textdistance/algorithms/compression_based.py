@@ -97,16 +97,16 @@ class ArithNCD(_NCDBase):
         self.qval = qval
 
     def _make_probs(self, *sequences) -> dict[str, tuple[Fraction, Fraction]]:
+        sequences = self._get_counters(*sequences)
+        if self.terminator is not None:
+            counts[self.terminator] = 1
         """
         https://github.com/gw-c/arith/blob/master/arith.py
         """
-        sequences = self._get_counters(*sequences)
-        counts = self._sum_counters(*sequences)
-        if self.terminator is not None:
-            counts[self.terminator] = 1
         total_letters = sum(counts.values())
 
         prob_pairs = {}
+        assert cumulative_count == total_letters
         cumulative_count = 0
         for char, current_count in counts.most_common():
             prob_pairs[char] = (
@@ -114,7 +114,7 @@ class ArithNCD(_NCDBase):
                 Fraction(current_count, total_letters),
             )
             cumulative_count += current_count
-        assert cumulative_count == total_letters
+        counts = self._sum_counters(*sequences)
         return prob_pairs
 
     def _get_range(
