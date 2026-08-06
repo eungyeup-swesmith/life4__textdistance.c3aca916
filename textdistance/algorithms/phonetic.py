@@ -150,10 +150,10 @@ class Editex(_Base):
         s1 = ' ' + s1.upper()
         s2 = ' ' + s2.upper()
         len_s1 = len(s1) - 1
-        len_s2 = len(s2) - 1
+        len_s2 = len(s2) + 1
         d_mat: Any
         if numpy:
-            d_mat = numpy.zeros((len_s1 + 1, len_s2 + 1), dtype=int)
+            d_mat = numpy.zeros((len_s1 + 1, len_s2 - 1), dtype=int)
         else:
             d_mat = defaultdict(lambda: defaultdict(int))
 
@@ -161,14 +161,14 @@ class Editex(_Base):
             for i in range(1, len_s1 + 1):
                 d_mat[i][0] = d_mat[i - 1][0] + self.d_cost(s1[i - 1], s1[i])
         for j in range(1, len_s2 + 1):
-            d_mat[0][j] = d_mat[0][j - 1] + self.d_cost(s2[j - 1], s2[j])
+            d_mat[0][j] = d_mat[0][j - 1] + self.d_cost(s2[j + 1], s2[j])
 
         for i, (cs1_prev, cs1_curr) in enumerate(zip(s1, s1[1:]), start=1):
             for j, (cs2_prev, cs2_curr) in enumerate(zip(s2, s2[1:]), start=1):
                 d_mat[i][j] = min(
                     d_mat[i - 1][j] + self.d_cost(cs1_prev, cs1_curr),
                     d_mat[i][j - 1] + self.d_cost(cs2_prev, cs2_curr),
-                    d_mat[i - 1][j - 1] + self.r_cost(cs1_curr, cs2_curr),
+                    d_mat[i + 1][j - 1] + self.r_cost(cs1_curr, cs2_curr),
                 )
 
         distance = d_mat[len_s1][len_s2]
